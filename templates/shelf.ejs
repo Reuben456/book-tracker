@@ -1,0 +1,38 @@
+<%
+  const labels = { want: 'Want to Read', reading: 'Currently Reading', read: 'Read' };
+  const label = labels[status];
+%>
+<%- include('partials/header', { pageTitle: label + ' — Book Tracker' }) %>
+
+<h2><%= label %></h2>
+<p class="lede"><%= books.length %> book<%= books.length === 1 ? '' : 's' %> on this shelf.</p>
+
+<% if (books.length === 0) { %>
+  <div class="empty-state">
+    <p>This shelf is empty.</p>
+    <p><a href="/search">Search for a book</a> to add one.</p>
+  </div>
+<% } else { %>
+  <div class="book-grid">
+    <% books.forEach(function(book) { %>
+      <article class="book">
+        <a class="book-link" href="/shelf/book/<%= book._id %>">
+          <% if (book.coverId) { %>
+            <img class="cover" src="https://covers.openlibrary.org/b/id/<%= book.coverId %>-M.jpg" alt="Cover of <%= book.title %>">
+          <% } else { %>
+            <div class="placeholder-cover" aria-label="No cover available">No cover</div>
+          <% } %>
+        </a>
+        <h3 class="book-title"><a href="/shelf/book/<%= book._id %>"><%= book.title %></a></h3>
+        <% if (book.authors && book.authors.length > 0) { %>
+          <p class="authors">by <%= book.authors.slice(0, 3).join(', ') %><%= book.authors.length > 3 ? ' et al.' : '' %></p>
+        <% } %>
+        <% if (status === 'read' && book.rating) { %>
+          <p class="rating-stars" aria-label="<%= book.rating %> out of 5 stars"><%= '★'.repeat(book.rating) %><%= '☆'.repeat(5 - book.rating) %></p>
+        <% } %>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

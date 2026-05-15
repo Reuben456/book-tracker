@@ -1,0 +1,18 @@
+{
+  "name": "book-tracker",
+  "version": "1.0.0",
+  "description": "Book Reading Tracker - CMSC335 Spring 2026 final project. Search books via Open Library, track them on want-to-read / reading / read shelves.",
+  "main": "bookServer.js",
+  "scripts": {
+    "start": "node bookServer.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0"
+  }
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Book Tracker' %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-row">
+      <h1 class="site-title"><a href="/">Book Tracker</a></h1>
+      <nav class="nav">
+        <a href="/search">Search</a>
+        <a href="/shelf/want">Want to Read</a>
+        <a href="/shelf/reading">Reading</a>
+        <a href="/shelf/read">Read</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">

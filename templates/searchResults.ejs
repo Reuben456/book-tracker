@@ -1,0 +1,46 @@
+<%- include('partials/header', { pageTitle: 'Search results — Book Tracker' }) %>
+
+<h2>Results for &ldquo;<%= query %>&rdquo;</h2>
+<p class="lede">Searched by <%= type %>. <a href="/search">&larr; New search</a></p>
+
+<% if (docs.length === 0) { %>
+  <div class="empty-state">
+    <p>No books matched that search.</p>
+    <p><a href="/search">Try another query</a></p>
+  </div>
+<% } else { %>
+  <div class="book-grid">
+    <% docs.forEach(function(doc) { %>
+      <article class="book">
+        <% if (doc.coverId) { %>
+          <img class="cover" src="https://covers.openlibrary.org/b/id/<%= doc.coverId %>-M.jpg" alt="Cover of <%= doc.title %>">
+        <% } else { %>
+          <div class="placeholder-cover" aria-label="No cover available">No cover</div>
+        <% } %>
+        <h3 class="book-title"><%= doc.title %></h3>
+        <% if (doc.authors && doc.authors.length > 0) { %>
+          <p class="authors">by <%= doc.authors.slice(0, 3).join(', ') %><%= doc.authors.length > 3 ? ' et al.' : '' %></p>
+        <% } %>
+        <% if (doc.firstYear) { %>
+          <p class="year">First published <%= doc.firstYear %></p>
+        <% } %>
+        <form class="add-form" action="/shelf/add" method="POST">
+          <input type="hidden" name="olKey"     value="<%= doc.olKey %>">
+          <input type="hidden" name="title"     value="<%= doc.title %>">
+          <input type="hidden" name="authors"   value="<%= doc.authors.join('|') %>">
+          <input type="hidden" name="firstYear" value="<%= doc.firstYear || '' %>">
+          <input type="hidden" name="coverId"   value="<%= doc.coverId || '' %>">
+          <label class="visually-hidden" for="status-<%= doc.olKey %>">Shelf</label>
+          <select id="status-<%= doc.olKey %>" name="status">
+            <option value="want">Want to read</option>
+            <option value="reading">Reading</option>
+            <option value="read">Read</option>
+          </select>
+          <button type="submit">Add</button>
+        </form>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

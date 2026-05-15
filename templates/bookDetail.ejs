@@ -1,0 +1,76 @@
+<%
+  const labels = { want: 'Want to Read', reading: 'Currently Reading', read: 'Read' };
+%>
+<%- include('partials/header', { pageTitle: book.title + ' — Book Tracker' }) %>
+
+<p><a href="/shelf/<%= book.status %>">&larr; Back to <%= labels[book.status] %></a></p>
+
+<article class="book-detail">
+  <div class="detail-cover">
+    <% if (book.coverId) { %>
+      <img class="cover" src="https://covers.openlibrary.org/b/id/<%= book.coverId %>-L.jpg" alt="Cover of <%= book.title %>">
+    <% } else { %>
+      <div class="placeholder-cover detail-placeholder" aria-label="No cover available">No cover available</div>
+    <% } %>
+  </div>
+  <div class="detail-body">
+    <h2><%= book.title %></h2>
+    <% if (book.authors && book.authors.length > 0) { %>
+      <p class="authors">by <%= book.authors.join(', ') %></p>
+    <% } %>
+    <% if (book.firstYear) { %>
+      <p class="year">First published <%= book.firstYear %></p>
+    <% } %>
+    <p><span class="shelf-tag"><%= labels[book.status] %></span></p>
+
+    <section class="section">
+      <h3>Change shelf</h3>
+      <form action="/shelf/book/<%= book._id %>/status" method="POST" class="inline-form">
+        <label class="visually-hidden" for="status-select">Move to</label>
+        <select id="status-select" name="status">
+          <option value="want"    <%= book.status === 'want'    ? 'selected' : '' %>>Want to read</option>
+          <option value="reading" <%= book.status === 'reading' ? 'selected' : '' %>>Reading</option>
+          <option value="read"    <%= book.status === 'read'    ? 'selected' : '' %>>Read</option>
+        </select>
+        <button type="submit">Update</button>
+      </form>
+    </section>
+
+    <% if (book.status === 'read') { %>
+      <section class="section">
+        <h3>Rating &amp; review</h3>
+        <% if (book.rating) { %>
+          <p class="rating-stars" aria-label="<%= book.rating %> out of 5 stars"><%= '★'.repeat(book.rating) %><%= '☆'.repeat(5 - book.rating) %></p>
+        <% } %>
+        <% if (book.review) { %>
+          <blockquote class="review-text"><%= book.review %></blockquote>
+        <% } %>
+        <form action="/shelf/book/<%= book._id %>/review" method="POST" class="review-form">
+          <div class="form-row">
+            <label for="rating-select">Rating</label>
+            <select id="rating-select" name="rating">
+              <option value="">— No rating —</option>
+              <% for (let i = 1; i <= 5; i++) { %>
+                <option value="<%= i %>" <%= book.rating === i ? 'selected' : '' %>><%= i %> star<%= i === 1 ? '' : 's' %></option>
+              <% } %>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="review-text">Your review</label>
+            <textarea id="review-text" name="review" placeholder="What did you think of this book?"><%= book.review %></textarea>
+          </div>
+          <button type="submit">Save review</button>
+        </form>
+      </section>
+    <% } %>
+
+    <section class="section danger-section">
+      <h3>Remove this book</h3>
+      <form action="/shelf/book/<%= book._id %>/delete" method="POST" onsubmit="return confirm('Remove this book from your shelves?');">
+        <button type="submit" class="danger">Remove from shelves</button>
+      </form>
+    </section>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

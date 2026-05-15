@@ -1,0 +1,16 @@
+<%- include('partials/header', { pageTitle: 'Book Tracker' }) %>
+
+<div class="confirm-box">
+  <p class="message"><%= message %></p>
+  <p class="confirm-links">
+    <a href="/search">Search again</a>
+    &middot;
+    <a href="/shelf/want">Want to Read</a>
+    &middot;
+    <a href="/shelf/reading">Reading</a>
+    &middot;
+    <a href="/shelf/read">Read</a>
+  </p>
+</div>
+
+<%- include('partials/footer') %>

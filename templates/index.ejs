@@ -1,0 +1,27 @@
+<%- include('partials/header', { pageTitle: 'Search Books — Book Tracker' }) %>
+
+<h2>Search Books</h2>
+<p class="lede">Find books in the Open Library catalog and add them to your shelves.</p>
+
+<form class="search-form" action="/search" method="GET">
+  <fieldset class="search-mode">
+    <legend>Search by</legend>
+    <label><input type="radio" name="type" value="title" checked> Title</label>
+    <label><input type="radio" name="type" value="author"> Author</label>
+  </fieldset>
+  <div class="search-row">
+    <input type="text" name="q" placeholder="e.g. The Hobbit, or J.R.R. Tolkien" required autofocus>
+    <button type="submit">Search</button>
+  </div>
+</form>
+
+<section class="shortcuts">
+  <h3>Or jump to a shelf:</h3>
+  <ul class="shortcut-list">
+    <li><a href="/shelf/want">Want to Read</a></li>
+    <li><a href="/shelf/reading">Currently Reading</a></li>
+    <li><a href="/shelf/read">Read</a></li>
+  </ul>
+</section>
+
+<%- include('partials/footer') %>
