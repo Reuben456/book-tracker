@@ -1,12 +1,19 @@
 # Book Reading Tracker
 
 Submitted by: Reuben Puthumana (rputhum4)
+
 Group Members: Reuben Puthumana (rputhum4)
+
 App Description: A single-user web app to search books via the Open Library API and track them on want-to-read / reading / read shelves with ratings and reviews.
+
 YouTube Video Link: https://youtu.be/BKt-JDn27Lw
+
 APIs: Open Library Search API (https://openlibrary.org/dev/docs/api/search)
+
 Contact Email: rputhum4@umd.edu
+
 Deployed App Link: https://book-tracker-7vx4.onrender.com
+
 AI Use: 1. Claude Code
 
 ---
